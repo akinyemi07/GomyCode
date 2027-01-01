@@ -1,0 +1,297 @@
+/* Code Enigma portfolio — CSS Fundamentals checkpoint */
+
+/* Include padding and borders in each element's declared width and height.
+   This makes layouts easier to size and prevents unexpected overflow. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-ink: #172b25;
+    --color-muted: #607169;
+    --color-brand: #245b45;
+    --color-brand-dark: #173d30;
+    --color-accent: #d69b52;
+    --color-page: #f5f7f3;
+    --color-surface: #ffffff;
+    --color-border: #dce5dc;
+    --shadow-soft: 0 12px 32px rgba(23, 43, 37, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+header {
+    padding: 2.25rem max(1.25rem, calc((100% - 1100px) / 2));
+    color: #ffffff;
+    background: linear-gradient(125deg, var(--color-brand-dark), var(--color-brand));
+}
+
+header h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: #f4f7f1;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #ffd49a;
+    border-bottom-color: var(--color-accent);
+}
+
+main {
+    width: min(100% - 2rem, 1100px);
+    margin: 2.5rem auto;
+}
+
+section {
+    margin: 0 0 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 1.5rem;
+}
+
+section h2 {
+    margin: 0 0 0.8rem;
+    color: var(--color-brand);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+}
+
+h3 {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--color-brand-dark);
+    font-size: 1.2rem;
+}
+
+p {
+    max-width: 75ch;
+    margin: 0 0 1rem;
+    color: var(--color-muted);
+}
+
+#home {
+    border-left: 5px solid var(--color-accent);
+}
+
+#home p:first-of-type {
+    color: var(--color-ink);
+    font-size: 1.12rem;
+    font-weight: 600;
+}
+
+#about img {
+    float: right;
+    width: min(220px, 34%);
+    height: auto;
+    margin: 0 0 1rem 1.5rem;
+    border: 5px solid #edf2eb;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+#work {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th,
+td {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead {
+    color: #ffffff;
+    background: var(--color-brand);
+}
+
+tbody th[scope="row"] {
+    color: var(--color-brand-dark);
+}
+
+tbody tr:nth-child(even) {
+    background: #f7faf6;
+}
+
+a {
+    color: var(--color-brand);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: #9a5e1e;
+}
+
+#resume a[download] {
+    display: inline-block;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.7rem 1.1rem;
+    color: #ffffff;
+    background: var(--color-brand);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#resume a[download]:hover {
+    background: var(--color-brand-dark);
+}
+
+audio {
+    display: block;
+    width: min(100%, 480px);
+    margin-top: 0.75rem;
+}
+
+form {
+    max-width: 620px;
+}
+
+form p {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: var(--color-ink);
+    font-weight: 650;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    color: var(--color-ink);
+    background: #fcfdfb;
+    border: 1px solid #bdcbbf;
+    border-radius: 8px;
+    font: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: 3px solid rgba(214, 155, 82, 0.25);
+    border-color: var(--color-brand);
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 0.75rem 1.25rem;
+    color: #ffffff;
+    background: var(--color-brand);
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--color-brand-dark);
+}
+
+#ai-assistance img {
+    display: inline-block;
+    width: min(100%, 30%);
+    height: auto;
+    margin: 0.5rem 1.2% 0.5rem 0;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    vertical-align: top;
+}
+
+footer {
+    padding: 1.5rem 1rem;
+    color: #eaf1e9;
+    background: var(--color-brand-dark);
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    color: inherit;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 1.75rem 1rem;
+    }
+
+    nav ul {
+        gap: 0.35rem 1.1rem;
+    }
+
+    main {
+        width: min(100% - 1rem, 1100px);
+        margin: 1rem auto;
+    }
+
+    section {
+        padding: 1.15rem;
+    }
+
+    #about img {
+        float: none;
+        display: block;
+        width: min(100%, 220px);
+        margin: 0 0 1rem;
+    }
+
+    #ai-assistance img {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    table {
+        min-width: 620px;
+    }
+}
